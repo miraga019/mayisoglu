@@ -198,7 +198,7 @@ document.querySelectorAll('h2[data-en]').forEach(h=>seen.observe(h))}}
 const tb=document.getElementById('theme');
 function setDark(on){document.documentElement.classList.toggle('dark',on);tb.innerHTML=on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></svg>';tb.setAttribute('aria-pressed',on)}
 let saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
-setDark(saved?saved==='dark':matchMedia('(prefers-color-scheme:dark)').matches);
+setDark(saved ? saved === 'dark' : false);
 tb.onclick=()=>{const on=!document.documentElement.classList.contains('dark');setDark(on);try{localStorage.setItem('theme',on?'dark':'light')}catch(e){}};
 // location animation under the quote text
 const cv=document.querySelector('canvas.map'),cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
