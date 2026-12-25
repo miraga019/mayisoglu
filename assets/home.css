@@ -1,0 +1,35 @@
+
+:root{--g:#1f7a50;--d:#14342f;--bg:#fff;--soft:#eaf4f1;--ink:#12262e}
+html.dark{color-scheme:dark;--bg:#0e1b1d;--soft:#13272a;--ink:#e8f1ef}
+*{box-sizing:border-box;margin:0}body{font:400 17px/1.45 Barlow,Arial,sans-serif;color:var(--ink);background:linear-gradient(var(--soft),var(--bg) 55%,var(--soft));min-height:100vh;overflow-x:hidden;position:relative;isolation:isolate}
+h1,h2,b{font-family:'Barlow Semi Condensed',Arial,sans-serif;line-height:1.15}a{color:inherit;text-decoration:none}
+.w{width:min(1120px,92%);margin:auto}
+body:before{content:"";position:absolute;z-index:-1;left:0;bottom:0;width:58%;height:34%;background:linear-gradient(120deg,var(--d),var(--g));border-radius:0 55% 0 0}
+.sky{position:absolute;z-index:-1;top:290px;width:calc((100% - 1120px)/2 + 40px);height:420px;object-fit:cover;-webkit-mask:linear-gradient(transparent,#000 25% 75%,transparent);mask:linear-gradient(transparent,#000 25% 75%,transparent)}.dark .sky{opacity:.25}
+header{background:var(--bg);box-shadow:0 2px 16px #0f2e2e18}header .w{display:flex;align-items:center;gap:22px;padding:12px 0;flex-wrap:wrap;font-size:.95rem}
+header .l1,header .l2{height:50px;margin-right:auto}.l2,.dark .l1{display:none}.dark header .l2{display:block}
+button{font:600 1rem Barlow,sans-serif;min-width:42px;height:40px;border:1px solid var(--g);border-radius:8px;background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center}
+svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{text-align:center;padding:22px 0}.badge{display:inline-block;background:var(--bg);color:var(--g);font-weight:600;padding:5px 16px;border-radius:8px;box-shadow:0 3px 12px #0f2e2e1f}
+h1{font-size:clamp(2.3rem,6vw,4rem);margin-top:8px}main>p{font-size:1.35rem}h3{display:inline-block;margin:14px 0 22px;font-size:1.35rem;border-bottom:3px solid var(--g)}
+h1,main>p,h3{animation:in .8s both}main>p{animation-delay:.25s}h3{animation-delay:.5s}@keyframes in{from{opacity:0;transform:translateX(-80px)}}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.card{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#1d2f35;color:#fff;border:2px solid #ffffff55;box-shadow:0 16px 34px #0f2e2e44;transition:transform .25s,box-shadow .25s}
+.card:hover,.card:focus-visible{transform:translateY(-8px);box-shadow:0 26px 44px #0f2e2e66}
+.card img{width:100%;aspect-ratio:2.5;object-fit:cover}
+.card>div{position:relative;flex:1;margin:-26px 18px 18px;padding:16px;border-radius:16px;background:#2b4248e6;backdrop-filter:blur(8px);border:1px solid #ffffff33;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;text-align:left;align-content:start}
+.card svg{grid-row:span 2;width:62px;height:62px;padding:13px;border-radius:50%;background:var(--g);align-self:center}.card h2{font-size:1.7rem}
+.go{grid-column:1/-1;justify-self:center;align-self:end;margin-top:12px;background:linear-gradient(#27935f,var(--g));font-weight:600;padding:11px 78px;border-radius:30px}.card:hover .go{filter:brightness(1.2)}
+ul{list-style:none;padding:16px;margin-top:26px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:left;border-radius:16px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(8px);box-shadow:0 8px 24px #0f2e2e2a}
+li{display:flex;gap:12px;align-items:center;font-size:.95rem}li svg{width:54px;height:54px;padding:11px;border-radius:12px;background:var(--d);color:#fff}li b,li span{display:block}li b{font-size:1.15rem}
+@media(max-width:1250px){.sky{display:none}}
+@media(max-width:760px){.cards{grid-template-columns:1fr}ul{grid-template-columns:1fr}header .w{justify-content:center;gap:8px 14px}header .l1,header .l2{height:34px}.card img{aspect-ratio:2}.card>div{margin:-18px 10px 12px;padding:12px}.card svg{width:48px;height:48px;padding:10px}.card h2{font-size:1.4rem}.go{padding:10px 50px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#lang{font:600 1rem Barlow,sans-serif;min-width:64px;height:40px;border:2px solid var(--g);border-radius:6px;background:transparent;color:inherit;cursor:pointer;padding:0 6px}#lang option{color:#17241a;background:#fff}
+#lang{width:auto;flex:none}
+
+/* Russian: Barlow has no Cyrillic letters, so use a Cyrillic-capable font stack */
+html:lang(ru) *{font-family:Roboto,"Segoe UI","Helvetica Neue",Arial,"Noto Sans","Liberation Sans",sans-serif!important}
+html:lang(ru) :is(h1,h2,h3,.logo b,.big,li::before,.hn){font-family:"Roboto Condensed",Roboto,"Arial Narrow",Arial,sans-serif!important}
+html:lang(ru) nav a{font-weight:500}
